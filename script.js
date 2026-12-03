@@ -12,28 +12,21 @@ function render(reset){
   var list=F.map(function(f,i){return i}).filter(function(i){var f=F[i];
     return (!c||f.c===c)&&(!n||f.ind===n)&&(!q||(f.n+" "+f.co+" "+f.c+" "+f.ind).toLowerCase().indexOf(q)>-1)});
   box.innerHTML="";
-  list.slice(0,shown).forEach(function(i){var f=F[i],b=document.createElement("button");b.className="card";b.type="button";
+  list.slice(0,shown).forEach(function(i){var f=F[i],url=f.history||HISTORY[f.n];
+    var valid=typeof url==="string" && /^[a-zA-Z0-9_-]+\.html$/.test(url);
+    var b=document.createElement(valid?"a":"button");b.className="card";
+    if(valid){b.href=url;b.style.display="block";b.style.textDecoration="none";}else{b.type="button";}
   
 
     b.innerHTML='<img><div class="ci"><b></b><span></span><span></span></div>';
 b.querySelector("img").src=f.photo;b.querySelector("img").alt=f.n;b.querySelector("b").textContent=f.n;
                                           
     var sp=b.querySelectorAll("span");sp[0].textContent=f.co;sp[1].textContent=f.c+" · "+f.ind;
-    b.addEventListener("click",function(){openP(i)});
-    var wrapper=document.createElement("div");
-    wrapper.style.minWidth="0";
-    b.style.width="100%";
-    wrapper.appendChild(b);
-    var url=f.history||HISTORY[f.n];
-    if(url && /^[a-zA-Z0-9_-]+\.html$/.test(url)){
-      var link=document.createElement("a");
-      link.href=url;
-      link.textContent="Read full story";
-      link.setAttribute("aria-label","Read full story of "+f.n);
-      link.style.cssText="display:block;text-align:center;padding:10px 4px;color:inherit;text-decoration:underline";
-      wrapper.appendChild(link);
-    }
-    box.appendChild(wrapper)});
+    b.addEventListener("click",function(e){
+      if(valid&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0))return;
+      if(valid)e.preventDefault();
+      openP(i);
+    });box.appendChild(b)});
   if(!list.length){var e=document.createElement("div");e.className="empty";e.textContent="No founders match your search. Clear the filters or try a different name.";box.appendChild(e)}
   var mw=$("more-wrap");mw.innerHTML="";
   if(list.length>shown){var mb=document.createElement("button");mb.type="button";mb.className="more-btn";
