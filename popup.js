@@ -71,7 +71,7 @@
   }
 
   /* ---- settings: from the admin panel, with safe defaults if Supabase is unreachable ---- */
-  var DEFAULTS = { enabled: true, brand: "RAJA FOUNDER", title: "Share your founder story",
+  var DEFAULTS = { enabled: false, brand: "RAJA FOUNDER", title: "Share your founder story",
     subtitle: "Know a founder who deserves to be featured? Tell us and we will get back to you.",
     name_label: "Your name", email_label: "Email address", message_label: "Your message", button_text: "Send",
     success_text: "Thank you! We will be in touch soon.", footer_text: "We read every message.", delay_seconds: 4 };
@@ -96,12 +96,6 @@
     if (t) { e.preventDefault(); openPopup(); }
   });
 
-  /* automatic pop-up on every visit (set window.RF_POPUP_AUTO = false on a page to skip it) */
-  if (window.RF_POPUP_AUTO !== false) {
-    getSettings().then(function (s) {
-      if (!s.enabled && !preview) return;
-      var d = preview ? 0.3 : Math.min(MAX_DELAY, Math.max(0, +s.delay_seconds || 0));
-      setTimeout(openPopup, d * 1000);
-    });
-  }
+  /* Open automatically only for explicit admin preview. */
+  if (preview) setTimeout(openPopup, 300);
 })();

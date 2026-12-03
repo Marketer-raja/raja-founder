@@ -19,7 +19,21 @@ function render(reset){
 b.querySelector("img").src=f.photo;b.querySelector("img").alt=f.n;b.querySelector("b").textContent=f.n;
                                           
     var sp=b.querySelectorAll("span");sp[0].textContent=f.co;sp[1].textContent=f.c+" · "+f.ind;
-    b.addEventListener("click",function(){openP(i)});box.appendChild(b)});
+    b.addEventListener("click",function(){openP(i)});
+    var wrapper=document.createElement("div");
+    wrapper.style.minWidth="0";
+    b.style.width="100%";
+    wrapper.appendChild(b);
+    var url=f.history||HISTORY[f.n];
+    if(url && /^[a-zA-Z0-9_-]+\.html$/.test(url)){
+      var link=document.createElement("a");
+      link.href=url;
+      link.textContent="Read full story";
+      link.setAttribute("aria-label","Read full story of "+f.n);
+      link.style.cssText="display:block;text-align:center;padding:10px 4px;color:inherit;text-decoration:underline";
+      wrapper.appendChild(link);
+    }
+    box.appendChild(wrapper)});
   if(!list.length){var e=document.createElement("div");e.className="empty";e.textContent="No founders match your search. Clear the filters or try a different name.";box.appendChild(e)}
   var mw=$("more-wrap");mw.innerHTML="";
   if(list.length>shown){var mb=document.createElement("button");mb.type="button";mb.className="more-btn";
